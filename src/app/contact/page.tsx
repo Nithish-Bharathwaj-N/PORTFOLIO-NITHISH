@@ -108,12 +108,12 @@ function DirectContactCards() {
                         className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 hover:bg-amber-500/20 transition-colors"
                         title="View LeetCode Stats"
                     >
-                        <span>1771 Rating</span>
+                        <span>1888 Rating</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                 </div>
                 <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">LeetCode (500+ Solved)</span>
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">LeetCode (700+ Solved)</span>
                     <a
                         href={leetcodeLink}
                         target="_blank"
@@ -526,7 +526,7 @@ function FAQSection() {
 const socialDescriptions: Record<string, string> = {
     GitHub: "Code & Open Source",
     LinkedIn: "Professional Network",
-    LeetCode: "500+ Solved (1771)",
+    LeetCode: "700+ Solved (1888)",
     Email: "Direct Email Inquiry"
 };
 

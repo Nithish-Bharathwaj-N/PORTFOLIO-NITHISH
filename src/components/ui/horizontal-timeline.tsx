@@ -156,17 +156,18 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
     setActiveIndex(current);
   });
 
-  // Transform scroll progress into horizontal movement
+  // Transform scroll progress into horizontal movement (hold at 0 initially so first card is never clipped)
+  const maxScroll = Math.max(0, scrollWidth - viewportWidth + 240);
   const xTransform = useTransform(
     scrollYProgress,
-    [0, 1],
-    [0, -Math.max(0, scrollWidth - viewportWidth + 200)]
+    [0, 0.08, 0.95, 1],
+    [0, 0, -maxScroll, -maxScroll]
   );
 
   const opacityTransform = useTransform(scrollYProgress, [0, 0.05], [0, 1]);
   const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-  // Render mobile layout — no 400vh sticky scroll, just stacked cards
+  // Render mobile layout — no sticky scroll, just stacked cards
   if (isMobile) {
     return <MobileTimeline data={data} />;
   }
@@ -175,36 +176,36 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
     <div
       className="w-full bg-background font-sans relative"
       ref={containerRef}
-      style={{ height: "400vh" }}
+      style={{ height: "320vh" }}
     >
-      {/* Header */}
-      <div className="absolute top-12 md:top-24 left-0 px-4 md:px-8 lg:px-10 z-20 w-full max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
-          <motion.h2
-            className="text-[clamp(2rem,10vw,4.5rem)] font-black mb-6 bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-500 dark:from-white dark:to-neutral-500 tracking-tight pb-2 leading-[1.1]"
-            whileHover={{ scale: 1.02, originX: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 10 }}
+      <div className="sticky top-0 h-screen flex flex-col justify-between overflow-hidden w-full max-w-[100vw] z-40 pt-20 pb-8">
+        {/* Header kept inside sticky viewport so it never scrolls off leaving blank black space */}
+        <div className="px-4 md:px-10 lg:px-16 z-20 w-full max-w-7xl mx-auto shrink-0">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ once: true }}
           >
-            Professional Journey
-          </motion.h2>
-          <motion.p
-            className="text-neutral-600 dark:text-neutral-400 text-base md:text-xl max-w-2xl leading-relaxed"
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-          >
-            A timeline of roles, responsibilities, and professional growth across various organizations.
-          </motion.p>
-        </motion.div>
-      </div>
+            <motion.h2
+              className="text-[clamp(2rem,6vw,4rem)] font-black mb-3 bg-clip-text text-transparent bg-gradient-to-b from-neutral-900 to-neutral-500 dark:from-white dark:to-neutral-500 tracking-tight pb-1 leading-[1.1]"
+              whileHover={{ scale: 1.02, originX: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 10 }}
+            >
+              Professional Journey
+            </motion.h2>
+            <motion.p
+              className="text-neutral-600 dark:text-neutral-400 text-sm md:text-lg max-w-2xl leading-relaxed"
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.8 }}
+            >
+              A timeline of roles, responsibilities, and professional growth across various organizations.
+            </motion.p>
+          </motion.div>
+        </div>
 
-      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden w-full max-w-[100vw] z-40">
-        <div className="relative w-full flex items-center justify-center h-full">
+        <div className="relative w-full flex items-center justify-center flex-1">
           {/* Background Line */}
           <div className="absolute left-0 w-full top-1/2 -translate-y-1/2 overflow-hidden h-[2px] bg-[linear-gradient(to_right,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 dark:via-neutral-700 to-transparent to-[99%] [mask-image:linear-gradient(to_right,transparent_0%,black_10%,black_90%,transparent_100%)]" />
 
@@ -218,7 +219,7 @@ export const HorizontalTimeline = ({ data }: { data: TimelineEntry[] }) => {
           <motion.div
             ref={scrollRef}
             style={{ x: xTransform }}
-            className="flex flex-row items-center px-8 md:px-32 w-max gap-12 md:gap-24 absolute left-0 top-1/2 -translate-y-1/2 z-20"
+            className="flex flex-row items-center pl-16 pr-16 md:pl-36 md:pr-32 w-max gap-12 md:gap-24 absolute left-0 top-1/2 -translate-y-1/2 z-20"
           >
             {data.map((item, index) => {
               const isEven = index % 2 === 0;

@@ -18,14 +18,6 @@ interface ProjectData {
 
 const PROJECT_DATA: ProjectData[] = [
   {
-    title: "Securox",
-    image: "/images/timeline-securox.png",
-    category: "Cybersecurity",
-    year: "2026",
-    description: "Autonomous cyber risk intelligence & attack surface monitoring platform.",
-    slug: "securox"
-  },
-  {
     title: "SubAERO",
     image: "/images/subaero-preview.jpg",
     category: "3D WebGL & AI Digital Twin",
@@ -34,28 +26,36 @@ const PROJECT_DATA: ProjectData[] = [
     slug: "subaero"
   },
   {
-    title: "Voyage AI",
+    title: "WearAgain",
+    image: "/images/wearagain/01_home.png",
+    category: "Mobile & Full-Stack AI",
+    year: "2026",
+    description: "AI wardrobe intelligence platform — shipped Android APK & Supabase RLS.",
+    slug: "wearagain"
+  },
+  {
+    title: "ROAMIQ AI",
     image: "/images/voyage-preview.jpg",
     category: "AI Application",
     year: "2026",
-    description: "LLM-powered intelligent travel planner with prompt engineering.",
-    slug: "voyage-ai"
+    description: "Full-stack AI travel intelligence platform (Next.js 16 + NestJS + Prisma).",
+    slug: "roamiq-ai"
   },
   {
-    title: "Queue Cure",
+    title: "Securox",
+    image: "/images/timeline-securox.png",
+    category: "Cybersecurity & Vision",
+    year: "2026",
+    description: "AI cyber risk intelligence & OpenCV + YOLO traffic perception platform.",
+    slug: "securox"
+  },
+  {
+    title: "QueueCure AI",
     image: "/images/queuecure-preview.jpg",
-    category: "Healthcare & IoT",
-    year: "2025",
-    description: "AI-powered smart healthcare queue management with real-time sync.",
+    category: "Healthcare SaaS",
+    year: "2026",
+    description: "Real-time clinic queue OS with Socket.IO, RBAC & HMAC-SHA256 QR check-ins.",
     slug: "queue-cure"
-  },
-  {
-    title: "FinSight",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop&fm=webp",
-    category: "FinTech",
-    year: "2025",
-    description: "AI-driven financial analytics and modern banking dashboard.",
-    slug: "finsight"
   },
 ];
 

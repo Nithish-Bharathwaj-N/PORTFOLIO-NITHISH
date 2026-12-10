@@ -10,15 +10,15 @@ const LEETCODE_PROFILE = "https://leetcode.com/u/nithish_cit/";
 
 // Nithish's REAL LeetCode stats (from profile)
 const STATS = {
-  totalSolved: 551,
-  contestRating: 1788,
-  highestRating: 1791,
-  streak: 118,
-  globalRank: "#171557",
-  easy: 240,
-  medium: 277,
-  hard: 34,
-  badges: ["50 Days Badge", "100 Days Badge", "Knight"],
+  totalSolved: 706,
+  contestRating: 1870,
+  highestRating: 1888,
+  streak: 62,
+  globalRank: "#50,287",
+  easy: 302,
+  medium: 354,
+  hard: 50,
+  badges: ["Knight (Top 5.76%)", "216 Active Days", "901 Submissions/Yr"],
 };
 
 const RECENT_TOPICS = [
@@ -127,9 +127,9 @@ export const LeetCodeShowcase = () => {
           </h2>
           <p className="text-muted-foreground max-w-xl text-base leading-relaxed">
             Contest rating{" "}
-            <span className="text-foreground font-semibold">1788</span> · Highest{" "}
-            <span className="text-[#FFA116] font-semibold">1791</span> · 551 problems solved with a{" "}
-            <span className="text-red-400 font-semibold">118-day</span> continuous streak.
+            <span className="text-foreground font-semibold">1,870</span> · Highest{" "}
+            <span className="text-[#FFA116] font-semibold">1,888</span> · 706 problems solved with a{" "}
+            <span className="text-red-400 font-semibold">62-day</span> max streak.
           </p>
         </div>
 

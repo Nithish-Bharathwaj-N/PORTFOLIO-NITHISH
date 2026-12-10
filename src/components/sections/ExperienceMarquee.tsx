@@ -177,25 +177,24 @@ export default function ExperienceMarquee() {
     const { isLowPowerMode } = usePerformance();
     const allLogos = [
         "/images/timeline-cit-college.png",
+        "/images/webfoxshield-logo.png",
+        "/images/thinkinfo-logo.png",
         "/images/subaero-preview.jpg",
+        "/images/wearagain/01_home.png",
         "/images/timeline-aws-internship.png",
         "/images/timeline-securox.png",
         "/images/timeline-leetcode-cp.png",
         "/images/voyage-preview.jpg",
-        "/images/queuecure-preview.jpg",
-        "/images/e-commerce.jpg",
-        "/images/nithish-about.jpg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-        "https://cdn.simpleicons.org/amazonaws/ffffff"
+        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg"
     ];
 
     // Balance rows: 12 in row 1, 11 in row 2

@@ -193,12 +193,12 @@ const ParallaxImages = ({ scrollY }: { scrollY: MotionValue<number> }) => {
                 />
             </div>
 
-            {/* 4. Far Left Tall - Voyage AI */}
+            {/* 4. Far Left Tall - ROAMIQ AI */}
             <div className="col-span-3 col-start-1 mb-64">
                 <ParallaxImg
                     scrollY={scrollY}
                     src="/images/voyage-preview.jpg"
-                    alt="Voyage AI Travel Planner"
+                    alt="ROAMIQ AI Travel Intelligence"
                     start={800}
                     end={-1400}
                     className="w-full shadow-2xl rounded-2xl border border-white/10 aspect-[3/4] object-cover"

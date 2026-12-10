@@ -16,9 +16,9 @@ const pages = [
         leftComponent: <Loader type="ai" />,
         leftContent: null,
         rightContent: {
-            heading: 'Intelligence Systems',
-            description: 'Specializing in architecting autonomous systems and intelligence-driven platforms. From fine-tuning LLMs and engineering RAG architectures to developing deep learning models for Computer Vision and NLP.',
-            skills: ["LLM Fine-tuning", "RAG Systems", "Deep Learning", "Computer Vision", "MLOps", "Data Analytics"],
+            heading: 'Browser & App Security',
+            description: 'Building defensive systems from the inside out—from Manifest V3 browser security extensions (WebFoxShield) with DLP and malware upload protection to IAM, RBAC, Supabase RLS, and Cisco CyberOps SOC workflows.',
+            skills: ["Browser Security (MV3)", "DLP & Phishing", "CyberOps SOC", "IAM & RBAC", "Supabase RLS", "CTFs"],
             hoverColor: "bg-red-600/10"
         },
     },
@@ -28,9 +28,9 @@ const pages = [
         leftComponent: null,
         rightComponent: <Loader type="software" />,
         leftContent: {
-            heading: 'Scalable Systems',
-            description: 'Building the foundation for resilient digital ecosystems. I engineer full-stack solutions with a focus on system architecture, modular design, and high-performance backends using Go, Next.js, and Python.',
-            skills: ["System Architecture", "Full-Stack Dev", "Docker & K8s", "API Design", "DevOps", "Software Design"],
+            heading: 'Full-Stack & Mobile Systems',
+            description: 'Shipping resilient web and mobile products end-to-end using Next.js 16, React 19, React Native (Expo), TypeScript, NestJS, FastAPI, PostgreSQL, and Prisma—backed by real deployments and automated tests.',
+            skills: ["Next.js 16 & React 19", "React Native (Expo)", "NestJS & FastAPI", "PostgreSQL & Prisma", "Socket.IO", "Docker & Vercel"],
             hoverColor: "bg-blue-600/10"
         },
         rightContent: null,
@@ -41,9 +41,9 @@ const pages = [
         leftComponent: <Loader type="softskill" />,
         leftContent: null,
         rightContent: {
-            heading: 'Strategic Innovation',
-            description: 'Translating complex technical requirements into impactful business solutions through systemic thinking, strategic leadership, and clear communication within cross-functional teams.',
-            skills: ["Systemic Thinking", "Leadership", "Problem Solving", "Teamwork", "Communication", "Research"],
+            heading: 'AI, ML & Computer Vision',
+            description: 'Engineering applied machine learning and perception pipelines—combining OpenCV + YOLO for cyber-physical traffic verification (Securox) with Three.js 3D digital twins and FastAPI ML inference (SubAERO).',
+            skills: ["OpenCV & YOLO", "Scikit-Learn & XGBoost", "Three.js Digital Twins", "LLMs & Prompting", "FastAPI Inference", "706+ DSA"],
             hoverColor: "bg-purple-600/10"
         },
     },
@@ -54,10 +54,16 @@ const pages = [
     }
 ];
 
-export default function ScrollAdventure() {
+export default function ScrollAdventure({ mode = 'all' }: { mode?: 'all' | 'bridge' | 'features' }) {
     const isMobile = useIsMobile();
     const [currentPage, setCurrentPage] = useState(1);
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const activePages = mode === 'features'
+        ? pages.filter((p) => !('isBridge' in p))
+        : mode === 'bridge'
+            ? pages.filter((p) => 'isBridge' in p)
+            : pages;
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -72,7 +78,7 @@ export default function ScrollAdventure() {
     });
 
     useMotionValueEvent(scrollYProgress, "change", (latest) => {
-        const totalPages = pages.length;
+        const totalPages = activePages.length;
         const step = 1 / totalPages;
         const index = Math.min(Math.floor(latest / step) + 1, totalPages);
         if (currentPage !== index) setCurrentPage(index);
@@ -89,6 +95,30 @@ export default function ScrollAdventure() {
     const enterOpacity = useTransform(enterProgress, [0, 1], [0, 1]);
     const enterBorderRadius = useTransform(enterProgress, [0, 1], ["40px", "0px"]);
 
+    if (mode === 'bridge') {
+        const bridgePage = activePages[0] as any;
+        return (
+            <div className="w-full min-h-[75vh] bg-background dark:bg-black flex flex-col items-center justify-center p-8 md:p-12 text-center relative z-20">
+                <div className="space-y-12 max-w-[1200px] w-full px-[5%]">
+                    <h2 className="text-4xl md:text-5xl lg:text-7xl font-medium tracking-tight text-foreground dark:text-white leading-[1.1] font-sans">
+                        <HoverScrambleText text={"Discover my latest work and creative solutions \nthat bring ideas to life"} />
+                    </h2>
+                    <div className="flex flex-col items-center gap-6 opacity-40 pt-6">
+                        <span className="text-[11px] font-mono font-bold tracking-[0.5em] uppercase text-foreground dark:text-white">
+                            {bridgePage?.subheading || 'SCROLL TO EXPLORE'}
+                        </span>
+                        <motion.div
+                            animate={{ y: [0, 8, 0] }}
+                            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                        >
+                            <ChevronDown className="w-6 h-6 text-foreground dark:text-white" />
+                        </motion.div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
     if (isMobile) {
         return (
             <div className="w-full bg-background px-4 py-12 flex flex-col gap-8 relative z-20">
@@ -102,7 +132,7 @@ export default function ScrollAdventure() {
                 </div>
 
                 <div className="flex flex-col gap-6 w-full max-w-xl mx-auto">
-                    {pages.map((page, i) => {
+                    {activePages.map((page, i) => {
                         if ('isBridge' in page) return null;
                         const content = page.leftContent || page.rightContent;
                         if (!content) return null;
@@ -150,12 +180,12 @@ export default function ScrollAdventure() {
     }
 
     return (
-        <div ref={containerRef} className="relative h-[800vh] w-full pointer-events-none">
+        <div ref={containerRef} className={cn("relative w-full pointer-events-none", mode === 'features' ? "h-[550vh]" : "h-[800vh]")}>
             <motion.div
                 style={{ scale: enterScale, opacity: enterOpacity, borderRadius: enterBorderRadius }}
                 className="sticky top-0 h-screen w-full overflow-hidden bg-background dark:bg-black pointer-events-auto origin-center"
             >
-                {pages.map((page, i) => {
+                {activePages.map((page, i) => {
                     if ('isBridge' in page) {
                         return (
                             <BridgeSlide
@@ -174,6 +204,7 @@ export default function ScrollAdventure() {
                             isActive={currentPage === i + 1}
                             scrollProgress={smoothProgress}
                             index={i}
+                            totalPages={activePages.length}
                         />
                     );
                 })}
@@ -184,26 +215,17 @@ export default function ScrollAdventure() {
     );
 }
 
-function PageSlide({ page, isActive, scrollProgress, index }: { page: any, isActive: boolean, scrollProgress: any, index: number }) {
+function PageSlide({ page, isActive, scrollProgress, index, totalPages }: { page: any, isActive: boolean, scrollProgress: any, index: number, totalPages: number }) {
     const leftHasVisual = !!page.leftBgImage || !!page.leftComponent;
     const rightHasVisual = !!page.rightBgImage || !!page.rightComponent;
 
-    const totalPages = pages.length;
     const step = 1 / totalPages;
     const base = index * step;
 
-    let enterStart = index === 0 ? -0.1 : base - step / 4;
-    let enterEnd = index === 0 ? -0.05 : base + step / 4;
-    let exitStart = base + step * 0.75;
-    let exitEnd = base + step * 1.25;
-
-    if (index === 0) {
-        exitStart = 0.125;
-        exitEnd = 0.3125;
-    } else if (index === 1) {
-        enterStart = 0.125;
-        enterEnd = 0.3125;
-    }
+    const enterStart = index === 0 ? -0.1 : base - step * 0.25;
+    const enterEnd = index === 0 ? -0.05 : base + step * 0.25;
+    const exitStart = index === totalPages - 1 ? 1.1 : base + step * 0.75;
+    const exitEnd = index === totalPages - 1 ? 1.2 : base + step * 1.25;
 
     const leftY = useTransform(
         scrollProgress,

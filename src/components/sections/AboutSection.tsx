@@ -37,8 +37,8 @@ const showcaseMembers = [
         id: 'edu-cit',
         name: 'Chennai Institute of Technology',
         role: 'B.E. CSE — Cybersecurity Specialization',
-        description: 'Pursuing B.E. Computer Science & Engineering with a Cybersecurity specialisation. CGPA: 8.48/10. Core focus: network security, ethical hacking, cryptography, AI engineering, and full-stack development. Active participant in 15+ hackathons with 5+ national finalist appearances.',
-        period: 'August 2025 – 2029',
+        description: 'Pursuing B.E. Computer Science & Engineering (Cyber Security) with an 8.48/10 CGPA. Core focus: browser & application security, SOC operations (Cisco CyberOps Associate), AI/CV, and full-stack development.',
+        period: 'September 2025 – 2029',
         image: '/images/timeline-cit-college.png',
         social: { website: '/experience' }
     },
@@ -46,8 +46,8 @@ const showcaseMembers = [
     {
         id: 'exp-aws',
         name: 'AWS Academy × AICTE × EduSkills',
-        role: 'Generative AI Virtual Intern',
-        description: 'Completed an intensive 10-week virtual internship on Generative AI architectures, Foundation Models, Large Language Models (LLMs), Prompt Engineering, and AWS Cloud AI infrastructure. Earned official certification from AICTE × EduSkills.',
+        role: 'Generative AI Virtual Intern (Grade O)',
+        description: 'Completed the 10-week virtual internship on Generative AI architectures, Foundation Models, Large Language Models (LLMs), Prompt Engineering, and AWS AI services, earning Grade O (Outstanding).',
         period: 'October – December 2025',
         image: '/images/timeline-aws-internship.png',
         social: { website: '/experience' }
@@ -56,28 +56,58 @@ const showcaseMembers = [
     {
         id: 'proj-subaero',
         name: 'SubAERO — Aerothon 2026',
-        role: 'Lead Full-Stack & 3D WebGL Developer',
-        description: 'Top 8 National Finalist at Aerothon 2026 (HAL & IIT Indore). Built an aerospace-grade 3D Digital Twin for HAL Tejas turbojet engines using Three.js, Blender, and FastAPI. Integrated multi-target ML regression models achieving 98.7–99.9% R² accuracy for Remaining Useful Life (RUL) prediction.',
+        role: 'Full-Stack Developer (Team Null Pointers · Top 8)',
+        description: 'Top 8 National Finalist at HAL × IIT Indore Aerothon 2026. Designed the React 19 & TypeScript UI, built FastAPI backend endpoints, and integrated the Three.js 3D turbojet twin with ML health & RUL predictions.',
         period: 'May – August 2026',
-        image: '/images/subaero-preview.jpg',
+        image: '/certificate/aerothon-2026.jpg',
         social: { website: 'https://null-pointers-aerothon-2026.vercel.app/' }
     },
-    // 4. Securox — Cybersecurity Platform
+    // 4. Securox — Smart Horizon 2026
     {
         id: 'proj-securox',
-        name: 'Securox — Cyber Intelligence Platform',
-        role: 'Cybersecurity Engineer & Full-Stack Developer',
-        description: 'Independently architecting an autonomous cyber risk intelligence and attack surface monitoring platform. Features real-time threat detection, automated vulnerability assessment dashboards, and AI-powered risk scoring — built with React, Node.js, and cybersecurity tooling.',
-        period: 'March – September 2026',
-        image: '/images/timeline-securox.png',
-        social: { website: 'https://github.com/Nithish-Bharathwaj-N/Securox' }
+        name: 'Securox — Smart Horizon 2026',
+        role: 'Computer Vision & Traffic Perception Lead',
+        description: 'Built the OpenCV + YOLO physical perception layer for Team Null Pointers at Smart Horizon 2026 so the AI cyber-risk engine independently verifies traffic density, queue anomalies, and ambulances.',
+        period: 'September 2026',
+        image: '/certificate/smart-horizon-2026.jpg',
+        social: { website: '/experience' }
     },
-    // 5. Competitive Programming
+    // 5. ThinkInfo Cybertech — Ongoing Internship
+    {
+        id: 'exp-thinkinfo',
+        name: 'ThinkInfo Cybertech Private Limited',
+        role: 'Full-Stack Developer Intern (WebFoxShield)',
+        description: 'Building and shipping WebFoxShield—a real-time browser security platform (Manifest V3 Chrome extension, React/TypeScript UI, backend & admin dashboard) for phishing detection, DLP, and malware upload protection.',
+        period: 'October 2026 – Present',
+        image: '/images/webfoxshield-logo.png',
+        social: { website: '/experience' }
+    },
+    // 6. WearAgain — Solo Mobile & Full-Stack
+    {
+        id: 'proj-wearagain',
+        name: 'WearAgain — Wardrobe Intelligence',
+        role: 'Solo Full-Stack & Mobile Developer',
+        description: 'Shipped a standalone React Native (Expo) Android APK (v1.0.0) and web companion backed by a 20-table Supabase PostgreSQL schema with strict Row-Level Security (RLS) and Open-Meteo 7-day planning.',
+        period: 'October – December 2026',
+        image: '/images/wearagain/01_home.png',
+        social: { website: 'https://github.com/Nithish-Bharathwaj-N/WEARAGAIN' }
+    },
+    // 7. ROAMIQ AI — Solo Full-Stack
+    {
+        id: 'proj-roamiq',
+        name: 'ROAMIQ AI — Travel Intelligence',
+        role: 'Solo Full-Stack Developer',
+        description: 'Built and deployed a pnpm/Turborepo travel platform (Next.js 16, NestJS, Prisma, PostgreSQL, Supabase Auth) with AI Copilot itineraries and 3D Earth discovery on Vercel & Railway.',
+        period: 'August – November 2026',
+        image: '/images/voyage-preview.jpg',
+        social: { website: 'https://roamiq-ai.vercel.app' }
+    },
+    // 8. Competitive Programming
     {
         id: 'cp-leetcode',
         name: 'Competitive Programming',
-        role: 'LeetCode — Rating 1788 · 551 Problems',
-        description: 'Achieved a peak LeetCode contest rating of 1791 with 551 problems solved across Data Structures, Algorithms, Dynamic Programming, and Graph Theory. Maintained a 118-day continuous coding streak. Ranked #171557 globally. Actively competing in weekly and biweekly contests.',
+        role: 'LeetCode — Rating 1870 (Peak 1888) · 706 Solved',
+        description: 'Solved 706 DSA problems (302 Easy, 354 Medium, 50 Hard) with a 1,870 contest rating (Peak 1,888, Knight — Top 5.76% globally).',
         period: 'January 2025 – Present',
         image: '/images/timeline-leetcode-cp.png',
         social: { website: 'https://leetcode.com/u/nithish_cit/' }
@@ -621,10 +651,9 @@ export default function AboutSection() {
                 <div className="bg-background dark:bg-black transition-colors duration-500 pointer-events-auto relative">
 
                     <ScrollHijackSection />
-                    <ScrollAdventure />
-                    <ArgentLoopInfiniteSlider />
-                    {/* On desktop the slider leaves dead space so we pull up with -mt-[50vh]; on mobile just normal flow */}
-                    <div className={`flex flex-col items-center w-full bg-background relative z-20 pt-8 md:pt-32 pb-16 md:pb-32 ${isMobile ? '' : '-mt-[50vh]'}`}>
+
+                    {/* Timeline Section (About -> Timeline -> Projects -> 3 Features) */}
+                    <div className="flex flex-col items-center w-full bg-background relative z-20 pt-8 md:pt-24 pb-8 md:pb-16">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98, filter: "blur(10px)" }}
                             whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -632,8 +661,6 @@ export default function AboutSection() {
                             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
                             className="w-full flex flex-col items-center max-w-[1700px] px-4 md:px-6"
                         >
-                            <div className="mb-6 md:mb-10 text-center space-y-4">
-                            </div>
                             <div className="w-full pb-0">
                                 <HorizontalTimeline data={showcaseMembers.map((member) => ({
                                     title: member.id === 'view-more' ? 'Explore all experiences' : (member.role || member.name),
@@ -688,6 +715,15 @@ export default function AboutSection() {
                                 }))} />
                             </div>
                         </motion.div>
+                    </div>
+
+                    <ScrollAdventure mode="bridge" />
+                    <ArgentLoopInfiniteSlider />
+                    {/* On desktop the slider leaves dead space so we pull up with -mt-[50vh]; on mobile just normal flow */}
+                    <div className={`flex flex-col items-center w-full bg-background relative z-20 pt-8 md:pt-20 pb-16 md:pb-32 ${isMobile ? '' : '-mt-[50vh]'}`}>
+                        <div className="w-full">
+                            <ScrollAdventure mode="features" />
+                        </div>
 
                         {/* Certificate Showcase Section */}
                         <div className="w-full mt-8 md:mt-12">

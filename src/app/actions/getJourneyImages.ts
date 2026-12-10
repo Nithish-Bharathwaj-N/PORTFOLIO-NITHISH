@@ -33,11 +33,12 @@ export async function getJourneyImages(slug: string): Promise<string[]> {
         'solved': ['/images/timeline-leetcode-cp.png'],
         'queue': ['/images/queuecure-preview.jpg'],
         'healthcare': ['/images/queuecure-preview.jpg'],
+        'roamiq': ['/images/voyage-preview.jpg'],
         'voyage': ['/images/voyage-preview.jpg'],
-        'finsight': ['/images/e-commerce.jpg'],
-        'fintech': ['/images/e-commerce.jpg'],
-        'banking': ['/images/e-commerce.jpg'],
-        'hackathon': ['/images/nithish-about.jpg', '/images/subaero-preview.jpg']
+        'wearagain': ['/images/wearagain/01_home.png', '/images/wearagain/02_wardrobe.png'],
+        'thinkinfo': ['/images/thinkinfo-logo.png', '/images/webfoxshield-logo.png'],
+        'webfoxshield': ['/images/webfoxshield-logo.png'],
+        'hackathon': ['/certificate/aerothon-2026.jpg', '/images/subaero-preview.jpg']
     };
 
     const matchedKey = Object.keys(slugImageMap).find(k => lowerSlug.includes(k));

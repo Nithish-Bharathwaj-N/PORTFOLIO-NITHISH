@@ -117,8 +117,8 @@ export function ProfileIDCard() {
                     </div>
                     <div className="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col items-center text-center">
                         <Code className="w-3.5 h-3.5 text-cyan-400 mb-1" />
-                        <span className="text-[10px] font-bold text-zinc-200">LeetCode 1771</span>
-                        <span className="text-[9px] text-zinc-500">500+ Solved</span>
+                        <span className="text-[10px] font-bold text-zinc-200">LeetCode 1870</span>
+                        <span className="text-[9px] text-zinc-500">706 Solved</span>
                     </div>
                 </div>
 

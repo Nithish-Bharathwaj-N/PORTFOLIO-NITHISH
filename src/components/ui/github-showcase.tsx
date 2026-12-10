@@ -30,43 +30,43 @@ const GITHUB_USER = "Nithish-Bharathwaj-N";
 const PINNED_REPOS = [
   {
     name: "SubAERO",
-    desc: "Aerospace Digital Twin & PHM Platform for HAL Tejas turbojet engines. Top 8 Finalist — Aerothon 2026 (HAL & IIT Indore). Built with React 19, Three.js, Blender & FastAPI with 98.7%–99.9% ML R² accuracy.",
+    desc: "Aerospace Digital Twin & PHM Platform for HAL Tejas turbojet engines. Top 8 Finalist — Aerothon 2026 (HAL & IIT Indore). Full-Stack: React 19, TypeScript, Three.js & FastAPI.",
     stars: 4,
     forks: 1,
     lang: "TypeScript",
     url: "https://github.com/Nithish-Bharathwaj-N/SubAERO"
   },
   {
-    name: "Securox",
-    desc: "Autonomous cyber risk intelligence & attack surface monitoring platform. Features real-time threat detection, automated vulnerability assessment dashboards, and AI-powered risk scoring.",
-    stars: 3,
-    forks: 0,
-    lang: "TypeScript",
-    url: "https://github.com/Nithish-Bharathwaj-N/Securox"
-  },
-  {
-    name: "Voyage-AI",
-    desc: "AI-powered travel planning platform that generates fully personalised day-by-day itineraries. Integrates Gemini AI, Google Maps, real-time weather, and budget optimisation for seamless trip planning.",
+    name: "WEARAGAIN",
+    desc: "AI-Powered Personal Wardrobe Intelligence Platform — React Native (Expo) Android APK, deterministic 6-factor outfit engine, Open-Meteo planner & 20-table Supabase PostgreSQL (RLS).",
     stars: 5,
     forks: 1,
     lang: "TypeScript",
-    url: "https://github.com/Nithish-Bharathwaj-N/Voyage-AI"
+    url: "https://github.com/Nithish-Bharathwaj-N/WEARAGAIN"
+  },
+  {
+    name: "roamiq",
+    desc: "ROAMIQ AI — Full-stack travel intelligence monorepo with AI Copilot itineraries, 3D Earth discovery, Next.js 16, NestJS, Prisma, PostgreSQL & Supabase Auth.",
+    stars: 4,
+    forks: 1,
+    lang: "TypeScript",
+    url: "https://github.com/Nithish-Bharathwaj-N/roamiq"
+  },
+  {
+    name: "Securox",
+    desc: "AI-driven cyber risk intelligence & cyber-physical surveillance platform for smart city infrastructure (Smart Horizon 2026). Computer Vision & Traffic Perception with OpenCV + YOLO.",
+    stars: 3,
+    forks: 0,
+    lang: "Python",
+    url: "https://github.com/Nithish-Bharathwaj-N"
   },
   {
     name: "QUEUE-CURE---AI",
-    desc: "AI-powered smart healthcare queue management system. Digitizes hospital queues with AI wait-time estimation, QR check-in, live token tracking via Socket.IO, and doctor schedule dashboards.",
+    desc: "Real-time healthcare queue & clinic OS with Socket.IO live token tracking, JWT RBAC, HMAC-SHA256 signed QR check-ins, and PostgreSQL 15 + Prisma.",
     stars: 3,
     forks: 0,
-    lang: "JavaScript",
-    url: "https://github.com/Nithish-Bharathwaj-N/QUEUE-CURE---AI"
-  },
-  {
-    name: "FinSight",
-    desc: "Intelligent personal finance dashboard with AI-driven spending analysis, budget tracking, investment portfolio insights, and predictive forecasting — all in a sleek real-time UI.",
-    stars: 2,
-    forks: 0,
     lang: "TypeScript",
-    url: "https://github.com/Nithish-Bharathwaj-N/FinSight"
+    url: "https://github.com/Nithish-Bharathwaj-N/QUEUE-CURE---AI"
   }
 ];
 

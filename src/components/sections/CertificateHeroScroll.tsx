@@ -37,17 +37,27 @@ interface CertificateHeroScrollProps {
 }
 
 const CERTIFICATE_POOL = [
+    "cisco-cyberops-associate.jpg",
+    "cisco-data-science.jpg",
+    "cisco-networking-basics.jpg",
+    "aerothon-2026.jpg",
+    "smart-horizon-2026.jpg",
+    "aws-cloud-practitioner.jpg",
+    "nptel-iot.jpg",
+    "tata-iam-forage.jpg",
+    "mastercard-cyber-forage.jpg",
+    "deloitte-cyber-forage.jpg",
+    "uni6ctf-2.png",
+    "blackout-ctf.png",
     "rootaccess-ctf-iiest.jpg",
     "trae-notion-hackathon.jpg",
     "wooble-queue-cure.jpg",
-    "hackbriven-trae-cert.jpg",
     "aws-genai-virtual-internship.jpg",
     "cisco-python-essentials-1.jpg",
     "cisco-cybersecurity.png",
     "cisco-modern-ai.png",
     "cisco-os-basics.png",
     "cisco-python-essentials-2.png",
-    "cisco-python-essentials-1-1.png",
 ];
 
 const CertificateHeroScroll: FC<CertificateHeroScrollProps> = ({ onDownloadClick, isLowPowerMode: isLowPowerModeProp }) => {

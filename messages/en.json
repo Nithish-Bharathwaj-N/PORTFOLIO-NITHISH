@@ -102,23 +102,23 @@
             "title": "Building Cybersecurity Platforms, <br /> AI-Powered Applications and Full-Stack Products.",
             "narrativeLabel": "Core Narrative",
             "narrative": "As a B.E. CSE (Cyber Security) student at Chennai Institute of Technology, I focus on building systems that defend against cyber threats, leverage AI to predict and automate, and deliver exceptional full-stack user experiences.",
-            "narrative2": "My work spans cybersecurity intelligence (Securox), AI-powered travel planners (Voyage AI), healthcare queue systems (Queue Cure), financial dashboards (FinSight), and aerospace digital twins (SubAERO) — shipped and deployed.",
+            "narrative2": "My work spans browser security engineering at ThinkInfo Cybertech (WebFoxShield), 3D aerospace digital twins (SubAERO — Aerothon 2026 Top 8), cyber-physical CV perception (Securox), and shipped full-stack apps (WearAgain, ROAMIQ AI).",
             "pillars": {
                 "reliable": {
                     "title": "Cybersecurity Engineering",
-                    "desc": "Threat monitoring, attack surface analysis, CTF-grade security tooling, and vulnerability assessment."
+                    "desc": "Browser security (MV3), threat monitoring, SOC operations (CyberOps), IAM, and CTF security."
                 },
                 "optimized": {
-                    "title": "AI & ML Engineering",
-                    "desc": "LLM integration, prompt engineering, ML regression models, and production AI APIs."
+                    "title": "AI & Computer Vision",
+                    "desc": "OpenCV, YOLO perception pipelines, Scikit-Learn, XGBoost, LLMs, and prompt engineering."
                 },
                 "maintainable": {
-                    "title": "Full-Stack Development",
-                    "desc": "End-to-end React/Next.js frontends with Node.js/FastAPI backends at production scale."
+                    "title": "Full-Stack & Mobile",
+                    "desc": "Next.js 16, React 19, React Native (Expo), NestJS, FastAPI, Prisma, and Supabase (RLS)."
                 },
                 "evolvable": {
                     "title": "Competitive Programming",
-                    "desc": "500+ LeetCode solved, rating 1771 — strong DSA and algorithmic foundation."
+                    "desc": "706 LeetCode problems solved, rating 1,870 (Peak 1,888, Knight) — strong DSA foundation."
                 }
             }
         },
@@ -137,36 +137,41 @@
             },
             "experiencesList": [
                 {
+                    "company": "ThinkInfo Cybertech Private Limited",
+                    "role": "FULL-STACK DEVELOPER INTERN — ONGOING",
+                    "desc": "Building WebFoxShield, a real-time browser security platform (Manifest V3 Chrome extension, React/TypeScript UI, backend & admin dashboard) for phishing, DLP, and malware upload protection."
+                },
+                {
                     "company": "AWS Academy × AICTE × EduSkills",
-                    "role": "GENERATIVE AI VIRTUAL INTERN",
+                    "role": "GENERATIVE AI VIRTUAL INTERN (GRADE O)",
                     "desc": "10-week intensive program on Generative AI architectures, AWS Cloud infrastructure, Foundation Models, LLMs, and Prompt Engineering."
                 },
                 {
                     "company": "Chennai Institute of Technology",
-                    "role": "B.E. CSE (CYBER SECURITY) — CURRENT",
-                    "desc": "Specializing in cybersecurity, AI engineering, and full-stack development. Active in national hackathons and competitive programming."
+                    "role": "B.E. CSE (CYBER SECURITY) — 2025–2029",
+                    "desc": "Specializing in cybersecurity, AI engineering, and full-stack development (CGPA: 8.48/10). Active in national hackathons, CTFs, and competitive programming."
                 }
             ],
             "projectsList": [
                 {
                     "title": "SubAERO — Aerothon 2026 (Top 8)",
-                    "desc": "Real-time 3D Digital Twin for HAL Tejas turbojet engines. Three.js WebGL, aero-thermal physics, and ML-based RUL prediction (98.7–99.9% R²)."
+                    "desc": "Real-time 3D Digital Twin for HAL Tejas turbojet engines. Full-Stack Developer: React 19/TypeScript UI, FastAPI backend, and Three.js + ML prediction integration."
                 },
                 {
-                    "title": "Voyage AI",
-                    "desc": "AI-powered travel planner using LLMs and Prompt Engineering for personalized itinerary generation, budget optimization, and destination recommendations."
+                    "title": "WearAgain",
+                    "desc": "Solo AI-powered wardrobe intelligence platform — shipped React Native (Expo) Android APK, deterministic 6-factor outfit engine, and 20-table Supabase PostgreSQL (RLS)."
                 },
                 {
-                    "title": "FinSight",
-                    "desc": "AI-driven financial analytics and modern banking dashboard with real-time transaction insights. Next.js, TypeScript, deployed on Vercel."
+                    "title": "ROAMIQ AI",
+                    "desc": "Solo full-stack travel intelligence monorepo (Next.js 16, NestJS, Prisma, PostgreSQL, Supabase Auth) deployed on Vercel & Railway."
                 },
                 {
-                    "title": "Securox",
-                    "desc": "Autonomous cyber risk intelligence and attack surface monitoring platform. Real-time threat detection and vulnerability assessment."
+                    "title": "Securox — Smart Horizon 2026",
+                    "desc": "AI-driven cyber risk intelligence platform. Owned the OpenCV + YOLO Computer Vision & Traffic Perception layer."
                 },
                 {
-                    "title": "Queue Cure",
-                    "desc": "AI-powered smart hospital queue management with real-time Socket.IO token tracking, QR patient check-in, and ML wait-time estimation."
+                    "title": "QueueCure AI",
+                    "desc": "Real-time healthcare queue & clinic OS with Socket.IO live token tracking, JWT RBAC, HMAC-SHA256 QR check-ins, and PostgreSQL 15 + Prisma."
                 }
             ],
             "discoverMore": "Discover More"
@@ -348,7 +353,7 @@
             },
             {
                 "q": "What is your competitive programming profile?",
-                "a": "500+ LeetCode problems solved with a peak contest rating of 1771 and a 118-day continuous coding streak. Strong in Data Structures, Algorithms, Dynamic Programming, and Graph Theory."
+                "a": "706 LeetCode problems solved with a 1,870 contest rating (Peak 1,888, Knight — Top 5.76% globally). Strong in Data Structures, Algorithms, Dynamic Programming, and Graph Theory."
             },
             {
                 "q": "How can we start a project or partnership?",

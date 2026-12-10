@@ -171,26 +171,26 @@ function generateLocalReply(query: string, locale: string = 'en'): string {
     const { personal, projects, experience, education, achievements } = portfolioData as any;
 
     if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('keahlian')) {
-        return `**${personal.name}'s Technical Expertise:**\n\n- **Cybersecurity Engineering**: Threat intelligence, attack surface monitoring, CTFs, network security.\n- **AI & ML**: LLMs, prompt engineering, multi-target ML regression, FastAPI, Scikit-Learn.\n- **Full-Stack Development**: React 19, Next.js 15, TypeScript, Node.js, Express, PostgreSQL/MySQL.\n- **Competitive Programming**: 550+ LeetCode problems solved with 1791 peak contest rating (Top 17,155 globally).`;
+        return `**${personal.name}'s Technical Expertise:**\n\n- **Cybersecurity Engineering**: Browser security (Manifest V3, DLP, phishing/malware protection), Cisco CyberOps Associate, SOC operations, IAM, RBAC, and CTFs.\n- **Full-Stack & Mobile**: Next.js 16, React 19, React Native (Expo), TypeScript, NestJS, FastAPI, Express, Prisma, PostgreSQL, Supabase (RLS).\n- **AI & Computer Vision**: OpenCV, YOLO, Scikit-Learn, XGBoost, LLMs, prompt engineering.\n- **Competitive Programming**: 700+ DSA problems solved with 1888 peak LeetCode contest rating.`;
     }
 
-    if (q.includes('project') || q.includes('subaero') || q.includes('securox') || q.includes('voyage') || q.includes('queue') || q.includes('finsight')) {
-        return `**Featured Projects by ${personal.name}:**\n\n1. **SubAERO**: Aerospace Digital Twin & PHM Platform for HAL Tejas turbojet engines (Top 8 Aerothon 2026 Finalist HAL & IIT Indore).\n2. **Securox**: Autonomous cyber risk intelligence & attack surface monitoring platform.\n3. **Voyage AI**: LLM-powered travel planning platform with live Google Maps and prompt engineering.\n4. **Queue Cure**: Healthcare AI queue management with real-time Socket.IO sync.\n5. **FinSight**: AI-driven banking analytics dashboard.`;
+    if (q.includes('project') || q.includes('subaero') || q.includes('securox') || q.includes('roamiq') || q.includes('wearagain') || q.includes('daymind') || q.includes('webfoxshield')) {
+        return `**Featured Projects by ${personal.name}:**\n\n1. **WebFoxShield (ThinkInfo Cybertech)**: Real-time browser security Chrome extension (MV3), React/TypeScript UI & admin/backend dashboard.\n2. **SubAERO**: Aerospace Digital Twin & PHM Platform for HAL Tejas turbojet engines (Top 8 Aerothon 2026 Finalist HAL & IIT Indore).\n3. **WearAgain**: Solo AI wardrobe intelligence platform (React Native/Expo Android APK + 20-table Supabase PostgreSQL with RLS).\n4. **ROAMIQ AI**: Solo full-stack travel intelligence monorepo (Next.js 16, NestJS, Prisma, PostgreSQL — live on Vercel & Railway).\n5. **Securox**: Smart Horizon 2026 cyber risk intelligence platform (OpenCV + YOLO traffic perception layer).\n6. **DayMind AI**: Next.js 15 cognitive task & workflow optimizer.`;
     }
 
-    if (q.includes('experience') || q.includes('work') || q.includes('job') || q.includes('pengalaman')) {
-        return `**Key Highlights & Experience:**\n\n- **Securox Risk Intelligence**: Cybersecurity Engineer & Architect (Mar 2026 – Present).\n- **SubAERO (Aerothon 2026)**: Lead Full-Stack & 3D WebGL Developer (May – Aug 2026).\n- **Top 8 National Finalist**: Aerothon 2026 organized by HAL & IIT Indore (Feb 2026).\n- **AWS Academy × AICTE**: Generative AI Virtual Intern (Oct – Dec 2025).\n- **Cisco Networking Academy**: Python, Cybersecurity & AI Certifications (Sep – Nov 2024).`;
+    if (q.includes('experience') || q.includes('work') || q.includes('job') || q.includes('pengalaman') || q.includes('thinkinfo')) {
+        return `**Key Highlights & Experience:**\n\n- **ThinkInfo Cybertech Private Limited**: Full-Stack Developer Intern (Ongoing — building WebFoxShield).\n- **HAL × IIT Indore Aerothon 2026**: Top 8 National Finalist — Full-Stack Developer on SubAERO (Team Null Pointers).\n- **Smart Horizon 2026**: Computer Vision & Traffic Perception Lead on Securox (Team Null Pointers).\n- **AWS Academy × AICTE × EduSkills**: Generative AI Virtual Intern, Grade O (Oct – Dec 2025).\n- **Cisco CyberOps Associate & AWS Cloud Practitioner Essentials**: Certified 2026.`;
     }
 
     if (q.includes('education') || q.includes('college') || q.includes('university') || q.includes('cit') || q.includes('pendidikan')) {
-        return `**Education:**\n\n- **Chennai Institute of Technology (CIT)**\n- **Degree**: B.E. Computer Science and Engineering (Cyber Security Specialization)\n- **Timeline**: Sep 2025 – May 2029\n- **Academic Record**: 8.48/10 CGPA\n- **Clubs**: Cybersecurity Research Club & Competitive Programming Club.`;
+        return `**Education:**\n\n- **Chennai Institute of Technology (CIT)**\n- **Degree**: B.E. Computer Science and Engineering (Cyber Security)\n- **Timeline**: Sep 2025 – May 2029\n- **Academic Record**: 8.48/10 CGPA\n- **Clubs**: Cybersecurity Research Club & Competitive Programming Club.`;
     }
 
     if (q.includes('contact') || q.includes('email') || q.includes('reach') || q.includes('linkedin') || q.includes('github') || q.includes('kontak')) {
         return `**Contact & Social Links for ${personal.name}:**\n\n- 📧 **Email**: [${personal.email}](mailto:${personal.email})\n- 💼 **LinkedIn**: [Nithish Bharathwaj N](https://www.linkedin.com/in/nithish-bharathwaj-n-847a00379)\n- 💻 **GitHub**: [@Nithish-Bharathwaj-N](https://github.com/Nithish-Bharathwaj-N)\n- 🧩 **LeetCode**: [@nithish_cit](https://leetcode.com/u/nithish_cit/)`;
     }
 
-    return `Hi! I am ${personal.name}'s AI Portfolio Guide.\n\nI can tell you about:\n- **Technical Skills & Cybersecurity Defense**\n- **Featured Projects** (SubAERO 3D Digital Twin, Securox Risk Intelligence, Voyage AI, Queue Cure)\n- **Aerothon 2026 National Finals** (HAL & IIT Indore)\n- **LeetCode CP Record** (550+ Solved, Rating 1788/1791)\n- **Education at CIT** (B.E. CSE Cyber Security, CGPA 8.48)\n\nFeel free to ask any question about ${personal.name}'s background!`;
+    return `Hi! I am ${personal.name}'s AI Portfolio Guide.\n\nI can tell you about:\n- **Current Internship**: Full-Stack Developer Intern @ ThinkInfo Cybertech (WebFoxShield)\n- **Featured Projects**: SubAERO (Aerothon 2026 Top 8), WearAgain, ROAMIQ AI, Securox, DayMind AI\n- **Certifications & CTFs**: Cisco CyberOps Associate, AWS Cloud Practitioner, NPTEL IoT (ELITE), UNI6CTF 2.0 (#14/79)\n- **DSA & CP**: 700+ DSA Solved (Peak LeetCode Rating: 1888)\n- **Education**: B.E. CSE (Cyber Security) @ CIT\n\nFeel free to ask any question about ${personal.name}'s background!`;
 }
 
 // ─── POST handler ─────────────────────────────────────────────────────────────

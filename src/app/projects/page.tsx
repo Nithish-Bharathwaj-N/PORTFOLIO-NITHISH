@@ -979,24 +979,24 @@ export default function ProjectsPage() {
                 thumbnail: "/images/subaero-preview.jpg"
             },
             {
-                title: "Securox — Cyber Intelligence",
-                link: "https://github.com/Nithish-Bharathwaj-N/Securox",
+                title: "Securox — Cyber Risk & CV Perception",
+                link: "https://github.com/Nithish-Bharathwaj-N",
                 thumbnail: "/images/timeline-securox.png"
             },
             {
-                title: "Voyage AI — Travel Planner",
-                link: "https://github.com/Nithish-Bharathwaj-N/Voyage-AI",
+                title: "ROAMIQ AI — Travel Intelligence",
+                link: "https://roamiq-ai.vercel.app",
                 thumbnail: "/images/voyage-preview.jpg"
             },
             {
-                title: "Queue Cure — AI Smart Healthcare",
-                link: "https://github.com/Nithish-Bharathwaj-N/QUEUE-CURE---AI",
-                thumbnail: "/images/queuecure-preview.jpg"
+                title: "WearAgain — AI Wardrobe App",
+                link: "https://github.com/Nithish-Bharathwaj-N/WEARAGAIN",
+                thumbnail: "/images/wearagain/01_home.png"
             },
             {
-                title: "FinSight — Banking Analytics",
-                link: "https://fin-sight-banking.vercel.app",
-                thumbnail: "/images/e-commerce.jpg"
+                title: "QueueCure AI — Smart Healthcare",
+                link: "https://github.com/Nithish-Bharathwaj-N/QUEUE-CURE---AI",
+                thumbnail: "/images/queuecure-preview.jpg"
             },
             {
                 title: "AWS Generative AI Internship",
@@ -1004,7 +1004,7 @@ export default function ProjectsPage() {
                 thumbnail: "/images/timeline-aws-internship.png"
             },
             {
-                title: "Competitive Programming (LeetCode 1788)",
+                title: "Competitive Programming (LeetCode 1870 / Peak 1888)",
                 link: "https://leetcode.com/u/nithish_cit/",
                 thumbnail: "/images/timeline-leetcode-cp.png"
             },

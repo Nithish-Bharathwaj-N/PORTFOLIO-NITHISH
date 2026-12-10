@@ -348,10 +348,10 @@ function Band({ maxSpeed = 50, minSpeed = 0, isMobile = false, isDark = false }:
 
             ctx.fillStyle = '#22d3ee';
             ctx.font = 'bold 60px sans-serif';
-            ctx.fillText('</> LeetCode 1771', card2X + card1W / 2, card2Y + 180);
+            ctx.fillText('</> LeetCode 1870', card2X + card1W / 2, card2Y + 180);
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 52px sans-serif';
-            ctx.fillText('500+ Solved', card2X + card1W / 2, card2Y + 280);
+            ctx.fillText('706 Solved', card2X + card1W / 2, card2Y + 280);
             ctx.fillStyle = '#9ca3af';
             ctx.font = '40px monospace';
             ctx.fillText('DSA & Algorithms', card2X + card1W / 2, card2Y + 360);

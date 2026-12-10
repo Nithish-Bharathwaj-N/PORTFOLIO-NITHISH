@@ -7,17 +7,27 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 const certificates = [
+  "/certificate/cisco-cyberops-associate.jpg",
+  "/certificate/cisco-data-science.jpg",
+  "/certificate/cisco-networking-basics.jpg",
+  "/certificate/aerothon-2026.jpg",
+  "/certificate/smart-horizon-2026.jpg",
+  "/certificate/aws-cloud-practitioner.jpg",
+  "/certificate/nptel-iot.jpg",
+  "/certificate/tata-iam-forage.jpg",
+  "/certificate/mastercard-cyber-forage.jpg",
+  "/certificate/deloitte-cyber-forage.jpg",
+  "/certificate/uni6ctf-2.png",
+  "/certificate/blackout-ctf.png",
   "/certificate/rootaccess-ctf-iiest.jpg",
   "/certificate/trae-notion-hackathon.jpg",
   "/certificate/wooble-queue-cure.jpg",
-  "/certificate/hackbriven-trae-cert.jpg",
   "/certificate/aws-genai-virtual-internship.jpg",
   "/certificate/cisco-python-essentials-1.jpg",
   "/certificate/cisco-cybersecurity.png",
   "/certificate/cisco-modern-ai.png",
   "/certificate/cisco-os-basics.png",
   "/certificate/cisco-python-essentials-2.png",
-  "/certificate/cisco-python-essentials-1-1.png",
 ];
 
 function ScrambleButton({ href }: { href: string }) {
