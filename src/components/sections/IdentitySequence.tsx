@@ -65,13 +65,13 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
     const cardYTransform = useTransform(localProgress, [0, 0.35], ["60vh", "0vh"], { ease: easeInOut });
     const cardBorderRadiusTransform = useTransform(localProgress, [0.1, 0.35], ["60px", "0px"], { ease: easeInOut });
 
-    // 2. Internal Content Scroll (Phase 1 is 50vh + Phase 3/4 is 100vh = 150vh -> -33.33% lands Phase 3/4 flush)
-    const contentYTransform = useTransform(localProgress, [0.35, 0.95], ["0%", "-33.33%"], { ease: easeInOut });
+    // 2. Subtle Internal Settle (no oversized blank gap between marquee and narrative)
+    const contentYTransform = useTransform(localProgress, [0.25, 0.85], ["4%", "0%"], { ease: easeInOut });
 
     // 3. Elements specific animations
     const phase0OpacityTransform = useTransform(localProgress, [0, 0.15], [1, 0]);
-    const cardContentOpacityTransform = useTransform(localProgress, [0.1, 0.3], [0, 1]);
-    const textOpacityTransform = useTransform(localProgress, [0.45, 0.78], [0, 1]);
+    const cardContentOpacityTransform = useTransform(localProgress, [0.08, 0.3], [0, 1]);
+    const textOpacityTransform = useTransform(localProgress, [0.25, 0.55], [0, 1]);
 
     // Static overrides on mobile to avoid scroll-hijack hiding content
     const cardScale = isMobile ? 1 : cardScaleTransform;
@@ -84,7 +84,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
     const shouldAnimateText = isMobile || isTextAnimated;
 
     useMotionValueEvent(localProgress, "change", (latest) => {
-        if (latest > 0.5 && !isTextAnimated) {
+        if (latest > 0.28 && !isTextAnimated) {
             setIsTextAnimated(true);
         }
     });
@@ -92,12 +92,12 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
     // 4. Background Color Transition (Smoothing the exit)
     const cardBg = useTransform(
         localProgress,
-        [0.75, 1],
+        [0.65, 1],
         ["#EBEBEB", "#FFFFFF"]
     );
     const cardBgDark = useTransform(
         localProgress,
-        [0.75, 1],
+        [0.65, 1],
         ["#18181b", "#000000"]
     );
 
@@ -193,41 +193,38 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                     willChange: isMobile ? undefined : "transform, background-color",
                 }}
                 className={cn(
-                    "relative w-full flex flex-col z-10",
+                    "relative w-full flex flex-col justify-center z-10",
                     !isMobile && "h-full overflow-hidden overflow-x-clip origin-bottom"
                 )}
             >
-                {/* Unified Scrolling Content Wrapper */}
+                {/* Unified Content Wrapper — fits cleanly in one viewport with tight spacing */}
                 <motion.div
                     style={{ y: contentY }}
-                    className="relative w-full flex flex-col items-center"
+                    className={cn(
+                        "relative w-full flex flex-col items-center justify-center gap-8 md:gap-12",
+                        isMobile ? "py-10" : "pt-24 pb-10 h-full"
+                    )}
                 >
-                    {/* Phase 1: Marquee Header (Top of the long card) */}
-                    <div className={cn(
-                        "w-full flex items-center justify-center flex-shrink-0",
-                        isMobile ? "py-8" : "h-[50vh]"
-                    )}>
+                    {/* Phase 1: Marquee Header */}
+                    <div className="w-full flex items-center justify-center flex-shrink-0">
                         <motion.div style={{ opacity: cardContentOpacity }} className="w-full">
                             <InfiniteMarquee
                                 items={marqueeItems}
                                 speed={18}
                                 className="w-full"
-                                itemClassName={isMobile ? "py-6" : "py-12"}
+                                itemClassName={isMobile ? "py-4" : "py-4 md:py-6"}
                             />
                         </motion.div>
                     </div>
 
-                    {/* Phase 3 & 4: Final Layout Text & Tech Stack centered in viewport */}
-                    <div className={cn(
-                        "w-full flex flex-col justify-center flex-shrink-0",
-                        !isMobile && "h-screen py-12"
-                    )}>
-                        {/* Phase 3: Final Layout Text */}
+                    {/* Phase 2: Narrative & Tech Stack */}
+                    <div className="w-full flex flex-col justify-center flex-shrink-0 gap-6 md:gap-10">
+                        {/* Narrative Text */}
                         <motion.div
                             style={{ opacity: textOpacity }}
-                            className="w-full max-w-[1700px] mx-auto px-5 md:px-16 lg:px-24 pt-4 pb-6 md:pt-6 md:pb-8 flex-shrink-0"
+                            className="w-full max-w-[1700px] mx-auto px-5 md:px-16 lg:px-24 flex-shrink-0"
                         >
-                            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-start">
+                            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-16 items-start">
                                 {/* Header Left */}
                                 <div className="md:col-span-7">
                                     <h3
@@ -248,12 +245,12 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                             </div>
                         </motion.div>
 
-                        {/* Phase 4: Tech Stack & Tools Scrollers */}
+                        {/* Tech Stack & Tools Scrollers */}
                         <motion.div
                             style={{ opacity: textOpacity }}
-                            className="w-full max-w-[1700px] mx-auto py-4 md:py-8 flex flex-col gap-4 md:gap-6 flex-shrink-0"
+                            className="w-full max-w-[1700px] mx-auto flex flex-col gap-3 md:gap-5 flex-shrink-0"
                         >
-                            <div className="px-5 md:px-16 lg:px-24 mb-1 md:mb-3">
+                            <div className="px-5 md:px-16 lg:px-24">
                                 <h4 className="text-base md:text-xl uppercase tracking-[0.15em] font-bold text-zinc-500 dark:text-zinc-400">
                                     Tech Stack & Ecosystem
                                 </h4>
