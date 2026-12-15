@@ -2,10 +2,8 @@
 
 import React, { useRef } from "react";
 import { motion, useTransform, useSpring, easeOut, easeInOut, circOut, useMotionValueEvent } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { portfolioData } from "@/data/portfolio";
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 import { BrandScroller, BrandScrollerReverse } from "@/components/ui/brand-scroller";
 import { cn } from "@/lib/utils";
@@ -57,41 +55,36 @@ interface IdentitySequenceProps {
 export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenceProps) => {
     const t = useTranslations("about");
     const isMobile = useIsMobile();
-    const [isHovered, setIsHovered] = React.useState(false);
     const [isTextAnimated, setIsTextAnimated] = React.useState(false);
 
     // Map the parent's scroll progress (0.4 to 0.85) to local progress (0 to 1).
     const localProgress = useTransform(scrollYProgress, [0.4, 0.85], [0, 1]);
 
     // 1. Card Transformation (Entrance & Scaling)
-    const cardScaleTransform = useTransform(localProgress, [0, 0.4], [0.8, 1], { ease: easeInOut });
-    const cardYTransform = useTransform(localProgress, [0, 0.4], ["60vh", "0vh"], { ease: easeInOut });
-    const cardBorderRadiusTransform = useTransform(localProgress, [0.1, 0.4], ["60px", "0px"], { ease: easeInOut });
+    const cardScaleTransform = useTransform(localProgress, [0, 0.35], [0.8, 1], { ease: easeInOut });
+    const cardYTransform = useTransform(localProgress, [0, 0.35], ["60vh", "0vh"], { ease: easeInOut });
+    const cardBorderRadiusTransform = useTransform(localProgress, [0.1, 0.35], ["60px", "0px"], { ease: easeInOut });
 
-    // 2. Internal Content Scroll
-    const contentYTransform = useTransform(localProgress, [0.35, 1], ["0%", "-61%"], { ease: easeInOut });
-    const imageParallaxYTransform = useTransform(localProgress, [0.35, 1], ["-10%", "10%"], { ease: easeInOut });
+    // 2. Internal Content Scroll (Phase 1 is 50vh + Phase 3/4 is 100vh = 150vh -> -33.33% lands Phase 3/4 flush)
+    const contentYTransform = useTransform(localProgress, [0.35, 0.95], ["0%", "-33.33%"], { ease: easeInOut });
 
     // 3. Elements specific animations
     const phase0OpacityTransform = useTransform(localProgress, [0, 0.15], [1, 0]);
     const cardContentOpacityTransform = useTransform(localProgress, [0.1, 0.3], [0, 1]);
-    const photoScaleTransform = useTransform(localProgress, [0.3, 0.8], [1.15, 1], { ease: easeInOut });
-    const textOpacityTransform = useTransform(localProgress, [0.85, 1], [0, 1]);
+    const textOpacityTransform = useTransform(localProgress, [0.45, 0.78], [0, 1]);
 
     // Static overrides on mobile to avoid scroll-hijack hiding content
     const cardScale = isMobile ? 1 : cardScaleTransform;
     const cardY = isMobile ? "0vh" : cardYTransform;
     const cardBorderRadius = isMobile ? "0px" : cardBorderRadiusTransform;
     const contentY = isMobile ? "0%" : contentYTransform;
-    const imageParallaxY = isMobile ? "0%" : imageParallaxYTransform;
     const phase0Opacity = isMobile ? 0 : phase0OpacityTransform;
     const cardContentOpacity = isMobile ? 1 : cardContentOpacityTransform;
-    const photoScale = isMobile ? 1 : photoScaleTransform;
     const textOpacity = isMobile ? 1 : textOpacityTransform;
     const shouldAnimateText = isMobile || isTextAnimated;
 
     useMotionValueEvent(localProgress, "change", (latest) => {
-        if (latest > 0.85 && !isTextAnimated) {
+        if (latest > 0.5 && !isTextAnimated) {
             setIsTextAnimated(true);
         }
     });
@@ -99,36 +92,17 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
     // 4. Background Color Transition (Smoothing the exit)
     const cardBg = useTransform(
         localProgress,
-        [0.8, 1],
+        [0.75, 1],
         ["#EBEBEB", "#FFFFFF"]
     );
     const cardBgDark = useTransform(
         localProgress,
-        [0.8, 1],
+        [0.75, 1],
         ["#18181b", "#000000"]
     );
 
-    const vaultGradientDownDark = useTransform(cardBgDark, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to bottom, #${hex}, #${hex}00)`;
-    });
-    const vaultGradientDownLight = useTransform(cardBg, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to bottom, #${hex}, #${hex}00)`;
-    });
-    const vaultGradientUpDark = useTransform(cardBgDark, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to top, #${hex}, #${hex}00)`;
-    });
-    const vaultGradientUpLight = useTransform(cardBg, (color: string) => {
-        const hex = color.replace('#', '');
-        return `linear-gradient(to top, #${hex}, #${hex}00)`;
-    });
-
     const { resolvedTheme } = useTheme();
     const cardBgValue = resolvedTheme === 'dark' ? cardBgDark : cardBg;
-    const vaultGradientDown = resolvedTheme === 'dark' ? vaultGradientDownDark : vaultGradientDownLight;
-    const vaultGradientUp = resolvedTheme === 'dark' ? vaultGradientUpDark : vaultGradientUpLight;
 
 
     const marqueeWords = [
@@ -231,7 +205,7 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                     {/* Phase 1: Marquee Header (Top of the long card) */}
                     <div className={cn(
                         "w-full flex items-center justify-center flex-shrink-0",
-                        isMobile ? "py-8" : "h-[45vh] md:h-[55vh]"
+                        isMobile ? "py-8" : "h-[50vh]"
                     )}>
                         <motion.div style={{ opacity: cardContentOpacity }} className="w-full">
                             <InfiniteMarquee
@@ -243,69 +217,10 @@ export const IdentitySequence = ({ scrollYProgress, isVisible }: IdentitySequenc
                         </motion.div>
                     </div>
 
-                    {/* Phase 2: The Large Portrait (The "Explore" area) */}
-                    <div className={cn(
-                        "relative w-full flex flex-col items-center flex-shrink-0",
-                        isMobile ? "h-[50vh] min-h-[340px] px-4" : "h-[100vh] px-4 md:px-10 lg:px-20"
-                    )}>
-                        {/* Sizing wrapper */}
-                        <div
-                            onMouseEnter={() => setIsHovered(true)}
-                            onMouseLeave={() => setIsHovered(false)}
-                            className="relative w-full h-full max-w-[1500px] group/photo cursor-pointer"
-                        >
-                            {/* Image area */}
-                            <div className={cn(
-                                "absolute inset-0 overflow-hidden overflow-x-clip",
-                                isMobile && "rounded-2xl border border-neutral-200 dark:border-zinc-800"
-                            )}>
-                                <motion.div
-                                    style={{
-                                        scale: photoScale,
-                                    }}
-                                    animate={{
-                                        filter: isHovered ? "grayscale(0%) contrast(1)" : "grayscale(100%) contrast(1.1)",
-                                    }}
-                                    transition={{ duration: 0.8, ease: "easeOut" }}
-                                    className="relative w-full h-full"
-                                >
-                                    <div className="absolute inset-0">
-                                        {/* Parallax wrapper */}
-                                        <div className="absolute w-full h-[115%] top-0 left-0">
-                                            <motion.div 
-                                                className="relative h-full w-full" 
-                                                style={{ y: imageParallaxY }}
-                                            >
-                                                <Image
-                                                    src={portfolioData.personal.avatar}
-                                                    alt="Profile"
-                                                    fill
-                                                    className="object-cover object-top grayscale-0"
-                                                    sizes="(max-width: 768px) 100vw, 100vw"
-                                                    priority
-                                                />
-                                            </motion.div>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            </div>
-
-                            {/* Vault frame - Desktop only */}
-                            {!isMobile && (
-                                <div className="absolute inset-0 pointer-events-none z-20">
-                                    <motion.div style={{ backgroundColor: cardBgValue }} className="absolute -top-px left-0 w-full h-[52px]" />
-                                    <motion.div style={{ background: vaultGradientDown }} className="absolute top-[50px] left-0 w-full h-32" />
-                                    <motion.div style={{ backgroundColor: cardBgValue }} className="absolute -bottom-px left-0 w-full h-[52px]" />
-                                    <motion.div style={{ background: vaultGradientUp }} className="absolute bottom-[50px] left-0 w-full h-32" />
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
                     {/* Phase 3 & 4: Final Layout Text & Tech Stack centered in viewport */}
                     <div className={cn(
                         "w-full flex flex-col justify-center flex-shrink-0",
-                        !isMobile && "min-h-screen py-12"
+                        !isMobile && "h-screen py-12"
                     )}>
                         {/* Phase 3: Final Layout Text */}
                         <motion.div
